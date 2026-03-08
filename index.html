@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>L Security</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Inter;
+}
+
+body{
+background:#05070d;
+color:white;
+overflow-x:hidden;
+}
+
+/* particle canvas */
+
+#particles{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+/* navbar */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:center;
+gap:40px;
+padding:20px;
+backdrop-filter:blur(12px);
+background:rgba(255,255,255,0.03);
+z-index:10;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-size:14px;
+opacity:0.8;
+transition:.3s;
+}
+
+nav a:hover{
+opacity:1;
+}
+
+/* hero */
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+h1{
+font-size:70px;
+font-weight:600;
+letter-spacing:3px;
+
+color:#6aa8ff;
+
+text-shadow:
+0 0 10px rgba(106,168,255,0.7),
+0 0 25px rgba(106,168,255,0.4);
+
+animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+100%{transform:translateY(0)}
+}
+
+.hero p{
+margin-top:20px;
+font-size:18px;
+opacity:.8;
+}
+
+.btn{
+margin-top:35px;
+padding:14px 28px;
+background:rgba(255,255,255,0.06);
+border:1px solid rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+color:white;
+text-decoration:none;
+border-radius:10px;
+transition:.3s;
+}
+
+.btn:hover{
+background:rgba(255,255,255,0.12);
+}
+
+/* section */
+
+section{
+padding:120px 10%;
+}
+
+/* glass cards */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+margin-top:50px;
+}
+
+.card{
+
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:16px;
+padding:30px;
+
+backdrop-filter:blur(20px);
+
+transition:.4s;
+
+opacity:0;
+transform:translateY(40px);
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.card:hover{
+transform:translateY(-6px);
+background:rgba(255,255,255,0.07);
+}
+
+.card h3{
+margin-bottom:12px;
+font-weight:600;
+}
+
+.card p{
+opacity:.75;
+font-size:14px;
+line-height:1.6;
+}
+
+.card a{
+display:inline-block;
+margin-top:15px;
+font-size:14px;
+color:#6aa8ff;
+text-decoration:none;
+}
+
+/* footer */
+
+footer{
+text-align:center;
+padding:40px;
+opacity:.5;
+font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+<a href="#features">Features</a>
+<a href="#webhook">Webhook</a>
+<a href="#premium">Premium</a>
+<a href="#legal">Legal</a>
+</nav>
+
+<div class="hero">
+
+<h1>L Security</h1>
+
+<p>Advanced protection and monitoring for Discord servers.</p>
+
+<a class="btn" href="https://discord.com/oauth2/authorize?client_id=1479140408352051341">
+Invite Bot
+</a>
+
+</div>
+
+<section id="features">
+
+<h2>Security Features</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Raid Protection</h3>
+<p>Automatically detects and blocks raid attacks and suspicious user activity to keep your community safe.</p>
+</div>
+
+<div class="card">
+<h3>Security Monitoring</h3>
+<p>Track server activity and detect unusual behaviour before it becomes a threat.</p>
+</div>
+
+<div class="card">
+<h3>Automated Defense</h3>
+<p>L Security automatically reacts to security threats and protects your server instantly.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section id="webhook">
+
+<h2>Webhook Integration</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Webhook System</h3>
+<p>Connect external services to your Discord server through a flexible webhook system.</p>
+
+<a href="https://webhook-doy-v404.vercel.app/">Open Webhook System</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section id="premium">
+
+<h2>Premium</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Premium Features</h3>
+<p>Unlock advanced tools, additional security layers, and extended automation.</p>
+
+<a href="https://ddo-v26.vercel.app/">View Premium</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section id="legal">
+
+<h2>Legal</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Privacy Policy</h3>
+<p>L Security respects user privacy and only stores necessary data for bot functionality and server protection.</p>
+</div>
+
+<div class="card">
+<h3>Terms of Service</h3>
+<p>Using L Security means agreeing to fair use policies and respecting Discord platform guidelines.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+L Security Project
+</footer>
+
+
+<script>
+
+/* particle system */
+
+const canvas=document.getElementById("particles")
+const ctx=canvas.getContext("2d")
+
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+
+let particles=[]
+
+for(let i=0;i<120;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()*2,
+speedX:(Math.random()-0.5)*0.5,
+speedY:(Math.random()-0.5)*0.5
+})
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+particles.forEach(p=>{
+
+p.x+=p.speedX
+p.y+=p.speedY
+
+if(p.x<0||p.x>canvas.width)p.speedX*=-1
+if(p.y<0||p.y>canvas.height)p.speedY*=-1
+
+ctx.beginPath()
+ctx.arc(p.x,p.y,p.size,0,Math.PI*2)
+ctx.fillStyle="rgba(255,255,255,0.5)"
+ctx.fill()
+
+})
+
+requestAnimationFrame(animate)
+
+}
+
+animate()
+
+/* scroll animation */
+
+const cards=document.querySelectorAll(".card")
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(e=>{
+if(e.isIntersecting){
+e.target.classList.add("show")
+}
+})
+
+})
+
+cards.forEach(c=>observer.observe(c))
+
+</script>
+
+</body>
+</html>
